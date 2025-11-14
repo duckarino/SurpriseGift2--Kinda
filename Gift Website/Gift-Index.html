@@ -1,0 +1,420 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift</title>
+    <body>
+    <br>
+    <style>
+            body, ul {
+                
+                    margin-top:25px;
+                    margin-bottom: 40px;
+                    padding: 10px 100px;
+                    border-radius: 50px;
+                    list-style: none;
+                }
+        
+               /*Menu*/
+                #menu {
+                    background-color: #a98f0a;;
+                    display:flex;
+                    justify-content:space-around;
+                    align-items: center;
+                    height: 35px;
+                    color: white;
+                }
+        
+                /* menu items Styling */
+                #menu li {
+                    display: inline;
+                    margin: 0 20px;
+                }
+        
+
+                #menu a {
+                    margin-bottom: 20px;
+                    color: white;
+                    font-size: 28px;
+                    text-decoration: none;
+                }
+        
+
+                #menu a:hover {
+                    color: #f6aa1c;
+                }
+        </style>
+    <!-- Menu Container -->
+            <ul style="font-family: 'Times New Roman', Times, serif;"id="menu">
+                <li><a href="Miniplaylist.html">Miniplaylist</a></li>
+            </ul>
+       
+    
+</body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background:url('https://i.pinimg.com/1200x/30/c6/c0/30c6c0bdea4dcaa079e38eff6977ab91.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            font-size: 2.5rem;
+        }
+         .instructions-container {
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            color: white;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            line-height: 1.5;
+        }
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 380px;
+            margin: 0 auto;
+        }
+
+        .plate {
+            width: 350px;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .candles {
+            position: absolute;
+            top: 100px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 30px;
+        }
+
+        .candle {
+            width: 12px;
+            height: 60px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(to bottom, #ffef00, #ff9800, #ff5722);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 15px #ff9800, 0 0 30px #ff5722;
+        }
+
+        .flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1);
+            transition: all 0.5s ease;
+        }
+
+        .message {
+            color: white;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            min-height: 50px;
+        }
+
+        .instructions {
+            color: white;
+            margin-top: 20px;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .reset-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #e64a19;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+            25% {
+                transform: translateX(-50%) scale(1.1) rotate(0deg);
+            }
+            50% {
+                transform: translateX(-50%) scale(0.9) rotate(2deg);
+            }
+            75% {
+                transform: translateX(-50%) scale(1.05) rotate(-1deg);
+            }
+            100% {
+                transform: translateX(-50%) scale(1) rotate(1deg);
+            }
+        }
+
+        @keyframes blow {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.5);
+            }
+            100% {
+                transform: scale(0);
+            }
+        }
+
+        .blow-animation {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            filter: blur(10px);
+            z-index: 5;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <br>
+        <br>
+        <h1>Happy Birthday!</h1>
+        <div class="instructions-container">
+            <div class="instructions">Move your cursor near the candles and click to blow</div>
+         <button class="reset-btn">Relight Candles</button>
+        </div>
+        <div class="cake-container">
+            <div class="plate"></div>
+            <!-- Replace with your own cake image URL -->
+            <img src="cake.png" alt="Birthday Cake" class="cake-image">
+                <div class="candles">
+                    <div class="candle">
+                        <div class="flame" data-lit="true"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame" data-lit="true"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame" data-lit="true"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame" data-lit="true"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame" data-lit="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flames = document.querySelectorAll('.flame');
+            const message = document.querySelector('.message');
+            const resetBtn = document.querySelector('.reset-btn');
+            const instructions = document.querySelector('.instructions');
+            const cakeContainer = document.querySelector('.cake-container');
+            let blownCandles = 0;
+            const totalCandles = flames.length;
+            
+            // Create blow animation element
+            const blowAnimation = document.createElement('div');
+            blowAnimation.classList.add('blow-animation');
+            document.body.appendChild(blowAnimation);
+            
+            // Function to blow out a candle
+            function blowOutCandle(flame) {
+                if (flame.getAttribute('data-lit') === 'true') {
+                    flame.setAttribute('data-lit', 'false');
+                    flame.classList.add('extinguished');
+                    blownCandles++;
+                    
+                    
+                    
+                    // Update message
+                    if (blownCandles === totalCandles) {
+                        message.textContent = "Love you dumbass(^///^)";
+                        createConfetti();
+                        instructions.textContent = "Click the button to relight the candles";
+                    } else {
+                        message.textContent = `${blownCandles} candle${blownCandles > 1 ? 's' : ''} blown out!`;
+                    }
+                }
+            }
+            
+            // Function to relight all candles
+            function relightCandles() {
+                flames.forEach(flame => {
+                    flame.setAttribute('data-lit', 'true');
+                    flame.classList.remove('extinguished');
+                });
+                blownCandles = 0;
+                message.textContent = "Blow on the candles to make a wish!";
+                instructions.textContent = "Move your cursor near the candles and click to blow";
+            }
+            
+            // Function to create confetti
+            function createConfetti() {
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = getRandomColor();
+                    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                    document.body.appendChild(confetti);
+                    
+                    // Add falling animation
+                    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+                
+                // Add CSS for falling animation
+                if (!document.querySelector('#confetti-style')) {
+                    const style = document.createElement('style');
+                    style.id = 'confetti-style';
+                    style.textContent = `
+                        @keyframes fall {
+                            0% {
+                                transform: translateY(-100px) rotate(0deg);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: translateY(100vh) rotate(360deg);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            // Function to get random color for confetti
+            function getRandomColor() {
+                const colors = ['#99d98c', '#34a0a4', '#168aad', '#184e77', '#e56b6f', '#ffa5ab'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            // Event listener for clicking near candles
+            cakeContainer.addEventListener('click', function(e) {
+                const rect = cakeContainer.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Show blow animation
+                blowAnimation.style.left = (e.clientX - 50) + 'px';
+                blowAnimation.style.top = (e.clientY - 50) + 'px';
+                blowAnimation.style.opacity = '1';
+                blowAnimation.style.animation = 'blow 0.5s forwards';
+                
+                // Check if click is near any candle
+                flames.forEach(flame => {
+                    const flameRect = flame.getBoundingClientRect();
+                    const flameX = flameRect.left + flameRect.width / 2;
+                    const flameY = flameRect.top + flameRect.height / 2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(e.clientX - flameX, 2) + 
+                        Math.pow(e.clientY - flameY, 2)
+                    );
+                    
+                    if (distance < 100) { // If click is within 100px of candle
+                        blowOutCandle(flame);
+                    }
+                });
+                
+                // Hide blow animation after a delay
+                setTimeout(() => {
+                    blowAnimation.style.opacity = '0';
+                }, 500);
+            });
+            
+            // Event listener for reset button
+            resetBtn.addEventListener('click', relightCandles);
+            
+            // Add CSS for blow animation
+            if (!document.querySelector('#blow-style')) {
+                const style = document.createElement('style');
+                style.id = 'blow-style';
+                style.textContent = `
+                    @keyframes blow {
+                        0% {
+                            transform: scale(0);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: scale(2);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+
+</html>

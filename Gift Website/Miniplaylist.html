@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <body>
+    <br>
+    <header>
+        <h1 style="text-align: center;
+        font-size: 51px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: aliceblue;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);">
+        <b><i>A mini Playlist</i></b></h1>
+        </header>
+        <style>
+            body, ul {
+                    margin-top:40px;
+                    margin-bottom: 40px;
+                    padding: 10px 100px;
+                    border-radius: 50px;
+                    list-style: none;
+                }
+        
+               /*Menu*/
+                #menu {
+                    background-color: #a98f0a;;
+                    display:flex;
+                    justify-content:space-around;
+                    align-items: center;
+                    height: 35px;
+                    color: white;
+                }
+        
+                /* menu items Styling */
+                #menu li {
+                    display: inline;
+                    margin: 0 20px;
+                }
+        
+
+                #menu a {
+                    margin-bottom: 20px;
+                    color: white;
+                    font-size: 28px;
+                    text-decoration: none;
+                }
+        
+
+                #menu a:hover {
+                    color: #f6aa1c;
+                }
+        </style>
+        <body>
+            <!-- Menu Container -->
+            <ul style="font-family: 'Times New Roman', Times, serif;"id="menu">
+                <li><a href="Gift-Index.html">Gift</a></li>
+            </ul>
+             
+
+            <style>
+                 body {
+                    background: url(https://i.pinimg.com/736x/ed/32/9a/ed329a9d68b586af75f5783cfd5756fe.jpg);
+                    background-repeat: repeat;
+                    background-size: cover;
+                    margin: 0px;
+                    } 
+                  
+            </style>
+
+<br>
+                        <style>
+               /* Music Player Box */
+        .music-player {
+            position: left;
+            bottom: 25px;
+            left: 65px;
+            background-color: rgba(255, 222, 159, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            max-width: 300px;
+            z-index: 1000;
+        }
+
+        .music-player h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .song-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .song-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: rgba(169, 143, 10, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .song-list li:hover {
+            background-color: rgba(169, 143, 10, 0.3);
+        }
+
+        .song-list li.playing {
+            background-color: #a98f0a;
+            color: white;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .player-controls button {
+            background-color: #a98f0a;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .player-controls button:hover {
+            background-color: #8a7608;
+        }
+
+        .current-song {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            min-height: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background-color: #a98f0a;
+            transition: width 0.1s;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+        }
+
+        #scrollToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 60px;
+            right: 60px;
+            background-color: #c67300;
+            color: #fff;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hidden Audio Player -->
+    <audio id="audio-player"></audio>
+
+    <!-- Music Player Box -->
+    <div class="music-player">
+        <h2>🎵 Mini Playlist</h2>
+        <div class="current-song">Select a song</div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="time-display">
+            <span id="current-time">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+        
+        <ul class="song-list">
+            <li onclick="playSong(0)">🎶 Everytime - Ariana Grande</li>
+            <li onclick="playSong(1)">🎶 Heaven Sent - Keyshia Cole</li>
+            <li onclick="playSong(2)">🎶 Dandelion - Ariana Grande</li>
+            <li onclick="playSong(3)">🎶 Valentine - Laufey</li>
+            <li onclick="playSong(4)">🎶 Like Real People Do - Hozier</li>
+            <li onclick="playSong(5)">🎶 Almost - Hozier</li>
+            <li onclick="playSong(6)">🎶 Love Like You - Steven Universe</li>
+        </ul>
+        
+        <div class="player-controls">
+            <button onclick="previousSong()">⏮ Previous</button>
+            <button onclick="togglePlay()" id="play-btn">▶ Play</button>
+            <button onclick="nextSong()">Next ⏭</button>
+        </div>
+
+        <!-- Volume Control -->
+        <div style="margin-top: 10px;">
+            <label for="volume" style="font-size: 12px;">Volume:</label>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.7" onchange="setVolume(this.value)">
+        </div>
+    </div>
+
+    <a href="#" id="scrollToTopBtn" onclick="scrollToTop()">Go To Top</a>
+
+    <script>
+        
+
+        // Music player functionality
+        const songs = [
+            {
+                title: "Everytime - Ariana Grande",
+                url: "Ariana Grande - everytime (Official Audio).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Heaven Sent - Keyshia Cole", 
+                url: "Keyshia Cole - Heaven Sent (Lyrics).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Dandelion - Ariana Grande",
+                url: "Ariana Grande - dandelion (lyric visualizer).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Valentine - Laufey",
+                url: "Laufey - Valentine (Official Audio).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Like Real People Do - Hozier",
+                url: "Hozier - Like Real People Do (Official Audio) (1).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Almost - Hozier",
+                url: "Hozier - Almost (Sweet Music) (Audio).mp3" // Replace with actual MP3 URL
+            },
+            {
+                title: "Love Like You - Steven Universe",
+               url:"Steven Universe Official Soundtrack  Love Like You - Rebecca Sugar  Cartoon Network.mp3" // Replace with actual MP3 URL
+            }
+        ];
+
+        const audioPlayer = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const progress = document.getElementById('progress');
+        const progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        
+        let currentSongIndex = 0;
+        let isPlaying = false;
+
+        // Format time from seconds to MM:SS
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Update progress bar and time
+        function updateProgress() {
+            if (audioPlayer.duration && !isNaN(audioPlayer.duration)) {
+                const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                progress.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                durationEl.textContent = formatTime(audioPlayer.duration);
+            }
+        }
+
+        // Set progress bar on click
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audioPlayer.duration;
+            
+            if (duration && !isNaN(duration)) {
+                audioPlayer.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        // Play a specific song
+        function playSong(index) {
+            currentSongIndex = index;
+            const song = songs[index];
+            
+            // Update UI
+            document.querySelector('.current-song').textContent = `Now Playing: ${song.title}`;
+            const songItems = document.querySelectorAll('.song-list li');
+            songItems.forEach(item => item.classList.remove('playing'));
+            songItems[index].classList.add('playing');
+            
+            // Set audio source and play
+            audioPlayer.src = song.url;
+            audioPlayer.load();
+            audioPlayer.play().then(() => {
+                isPlaying = true;
+                playBtn.textContent = '⏸ Pause';
+            }).catch(error => {
+                console.error("Playback failed:", error);
+                document.querySelector('.current-song').textContent = "Error: Cannot play song";
+            });
+        }
+
+        // Toggle play/pause
+        function togglePlay() {
+            if (!audioPlayer.src) {
+                playSong(0);
+                return;
+            }
+            
+            if (isPlaying) {
+                audioPlayer.pause();
+                playBtn.textContent = '▶ Play';
+            } else {
+                audioPlayer.play().then(() => {
+                    playBtn.textContent = '⏸ Pause';
+                }).catch(error => {
+                    console.error("Playback failed:", error);
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Next song
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            playSong(currentSongIndex);
+        }
+
+        // Previous song
+        function previousSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            playSong(currentSongIndex);
+        }
+
+        // Set volume
+        function setVolume(volume) {
+            audioPlayer.volume = volume;
+        }
+
+        // Event listeners
+        audioPlayer.addEventListener('timeupdate', updateProgress);
+        audioPlayer.addEventListener('ended', nextSong);
+        progressBar.addEventListener('click', setProgress);
+
+        // Error handling
+        audioPlayer.addEventListener('error', function(e) {
+            console.error("Audio error:", e);
+            document.querySelector('.current-song').textContent = "Error loading audio";
+        });
+    </script>
+ </body>
+
+    <style>
+
+    .product-container {
+        position: absolute;
+        max-width: 1000px;
+        left: 35%;
+        top: 250px;
+        margin: 0px auto;
+        padding: 5px;
+
+    }
+    </style>
+ <div class="product-container">
+    <p style="text-align: justify; color: #321d15; font-family: 'Times New Roman', Times, serif;">
+         <header>
+                <body>
+                <style>
+                    body {
+                        margin: 0px;
+                        padding: 0px;
+                        font-family:sans-serif;
+                    }
+            
+                    .grid-container {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fill, minmax(141px,1fr));
+                        gap: 35px;
+                        padding: 5px;
+                    }
+            
+                    .grid-item {
+                        position: relative;
+                        overflow: hidden;
+                        border-radius: 8px;
+                        box-shadow: #a7853dbf
+                    }
+            
+                    .grid-item img {
+                        display: block;
+                        width: 100%;
+                        height: auto;
+                        border-radius: 8px;
+                    }
+                </style>
+<div class="grid-container">
+    <div class="grid-item">
+        <img src="scrap book qoutes (ily).jpg" alt="" height="150px" width="150px"></a>
+    </div>
+<div class="grid-item">
+        <img src="https://i.pinimg.com/736x/40/9e/0e/409e0e1f593239101c2433d8fbddd1a9.jpg" alt="" height="150px" width="150px"></a>
+    </div>
+
+    <div class="grid-item">
+        <img src="https://i.pinimg.com/1200x/e3/da/cf/e3dacf0595441bac51d14af154fbf2c7.jpg" alt="" height="150px" width="150px"></a>
+        <p>You're right you do deserve flowers and sadly this is all i can give</p>
+    </div>
+<div class="grid-item">
+        <img src="https://i.pinimg.com/736x/be/f7/56/bef756289cb149328698f763e120545c.jpg" alt="" height="150px" width="150px"></a>
+    </div>
+
+    <div class="grid-item">
+        <img src="https://i.pinimg.com/736x/da/77/d9/da77d9abc83c947fbe9b7340864ec0e3.jpg" alt="" height="150px" width="150px"></a>
+        <p>Pov: me giving you the flowers</p>
+    </div>
+     <div class="grid-item">
+        <img src="https://i.pinimg.com/736x/0e/ca/d6/0ecad644d5e0a204087e91c26e6441e4.jpg" alt="" height="150px" width="150px"></a>
+        <p>Pov: Also me texting you</p>
+    </div>
+    <div class="grid-item">
+        <img src="https://i.pinimg.com/736x/ab/c1/3c/abc13ca7b25046fb687a88e5c926e1bb.jpg" alt="" height="150px" width="150px"></a>
+        <p>POV: Us on a Lego Date</p>
+    </div>
+    <div class="grid-item">
+        <img src="https://i.pinimg.com/736x/a6/2e/d4/a62ed4033e0e3f31ebff35530ed3404b.jpg" alt="" height="150px" width="150px"></a>
+        <p>POV: You cooking cause you think i can't cook well (i take much offense to that)</p>
+    </div>
+</div>
+        </body>
+    </header>
+    <br>
+    <br>
+    <hr>
+        </body>
+    </header>
+</html>
